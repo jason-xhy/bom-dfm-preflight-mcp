@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling>=1.24.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "bom-dfm-preflight-mcp"
+version = "0.1.0"
+description = "Deterministic BOM & JLCPCB/EasyEDA DFM preflight MCP server with Ed25519 blind receipt verification and offline credit-pack metering."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [
+  { name = "BOM-DFM Preflight MCP Contributors" }
+]
+keywords = ["mcp", "pcb", "dfm", "bom", "jlcpcb", "easyeda", "ed25519"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Electronic Design Automation (EDA)",
+]
+dependencies = [
+  "cryptography>=42.0",
+]
+
+[project.scripts]
+bom-dfm-preflight-mcp = "bom_dfm_preflight_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/bom_dfm_preflight_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

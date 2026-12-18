@@ -1,0 +1,25 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      BOM_DFM_MCP_FREE_LIMIT:
+        type: integer
+        default: 25
+        description: Number of free-tier preflight/verification calls per tenant before requiring a credit pack token.
+      BOM_DFM_MCP_STATE_PATH:
+        type: string
+        description: Optional path to persist local metering and redeemed token state JSON.
+      BOM_DFM_MCP_CREDIT_PUBKEY_HEX:
+        type: string
+        description: Optional default Ed25519 public key (hex) for verifying offline BDP1 credit-pack tokens.
+  commandFunction: |-
+    (config) => ({
+      command: "uvx",
+      args: ["bom-dfm-preflight-mcp"],
+      env: {
+        ...(config.BOM_DFM_MCP_FREE_LIMIT !== undefined ? { BOM_DFM_MCP_FREE_LIMIT: String(config.BOM_DFM_MCP_FREE_LIMIT) } : {}),
+        ...(config.BOM_DFM_MCP_STATE_PATH ? { BOM_DFM_MCP_STATE_PATH: config.BOM_DFM_MCP_STATE_PATH } : {}),
+        ...(config.BOM_DFM_MCP_CREDIT_PUBKEY_HEX ? { BOM_DFM_MCP_CREDIT_PUBKEY_HEX: config.BOM_DFM_MCP_CREDIT_PUBKEY_HEX } : {})
+      }
+    })

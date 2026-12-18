@@ -1,0 +1,36 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.bom-dfm-preflight/bom-dfm-preflight-mcp",
+  "description": "Deterministic BOM (CSV/JSON) & JLCPCB/EasyEDA 2/4/6-layer DFM preflight MCP server with Ed25519 blind receipt verification and offline credit-pack metering.",
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "bom-dfm-preflight-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "BOM_DFM_MCP_FREE_LIMIT",
+          "description": "Free-tier invocation limit per tenant (default: 25)",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "BOM_DFM_MCP_STATE_PATH",
+          "description": "Local JSON path for metering and redeemed token persistence",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "BOM_DFM_MCP_CREDIT_PUBKEY_HEX",
+          "description": "Optional Ed25519 public key (hex) for offline BDP1 credit-pack tokens",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}
