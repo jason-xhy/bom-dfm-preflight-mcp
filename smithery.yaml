@@ -1,3 +1,4 @@
+# Smithery configuration for https://github.com/jason-xhy/bom-dfm-preflight-mcp
 startCommand:
   type: stdio
   configSchema:

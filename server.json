@@ -1,7 +1,11 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.bom-dfm-preflight/bom-dfm-preflight-mcp",
+  "name": "io.github.jason-xhy/bom-dfm-preflight-mcp",
   "description": "Deterministic BOM (CSV/JSON) & JLCPCB/EasyEDA 2/4/6-layer DFM preflight MCP server with Ed25519 blind receipt verification and offline credit-pack metering.",
+  "repository": {
+    "url": "https://github.com/jason-xhy/bom-dfm-preflight-mcp",
+    "source": "github"
+  },
   "version": "0.1.0",
   "packages": [
     {

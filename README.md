@@ -14,11 +14,13 @@ Zero-bloat, deterministic **BOM (CSV/JSON) + JLCPCB/EasyEDA 2/4/6-layer DFM pref
 uvx bom-dfm-preflight-mcp
 ```
 
-Or run directly from a local checkout:
+Or run directly from GitHub via `uvx`:
 
 ```bash
-uv run --directory /path/to/bom-dfm-preflight-mcp bom-dfm-preflight-mcp
+uvx --from git+https://github.com/jason-xhy/bom-dfm-preflight-mcp bom-dfm-preflight-mcp
 ```
+
+Repository: https://github.com/jason-xhy/bom-dfm-preflight-mcp
 
 ### Cursor (`~/.cursor/mcp.json` or `.cursor/mcp.json`)
 

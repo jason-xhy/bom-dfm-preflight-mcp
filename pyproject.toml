@@ -27,6 +27,11 @@ dependencies = [
   "cryptography>=42.0",
 ]
 
+[project.urls]
+Homepage = "https://github.com/jason-xhy/bom-dfm-preflight-mcp"
+Repository = "https://github.com/jason-xhy/bom-dfm-preflight-mcp"
+Issues = "https://github.com/jason-xhy/bom-dfm-preflight-mcp/issues"
+
 [project.scripts]
 bom-dfm-preflight-mcp = "bom_dfm_preflight_mcp.server:main"
 
